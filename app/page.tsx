@@ -598,3 +598,26 @@ export default function Home() {
 
         dropdownHover: "hover:bg-black/5",
       };
+
+  const circleRadius = 22;
+
+  const circleCircumference = 2 * Math.PI * circleRadius;
+
+  const circleOffset =
+    circleCircumference - (scrollProgress / 100) * circleCircumference;
+
+  const sectionClass = `
+    mx-5 max-w-[calc(100%-2.5rem)]
+    scroll-mt-28
+    border-t
+    py-12
+
+    sm:mx-6
+    sm:max-w-[calc(100%-3rem)]
+    sm:py-20
+
+    md:mx-auto
+    md:max-w-6xl
+    md:scroll-mt-20
+    md:px-6
+    md
