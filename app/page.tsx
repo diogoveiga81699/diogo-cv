@@ -14,10 +14,12 @@ export default function Home() {
   const [darkMode, setDarkMode] = useState(true);
   const [language, setLanguage] = useState<Language>("pt");
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
 
   const languageMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -61,6 +63,12 @@ export default function Home() {
         !languageMenuRef.current.contains(event.target as Node)
       ) {
         setLanguageOpen(false);
+      }
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target as Node)
+      ) {
+        setMobileMenuOpen(false);
       }
     };
 
@@ -412,7 +420,16 @@ export default function Home() {
   const circleOffset =
     circleCircumference - (scrollProgress / 100) * circleCircumference;
 
-  const sectionClass = `mx-5 max-w-[calc(100%-2.5rem)] scroll-mt-28 border-t py-12 sm:mx-6 sm:max-w-[calc(100%-3rem)] sm:py-20 md:mx-auto md:max-w-6xl md:scroll-mt-20 md:px-6 md:py-24 ${theme.border}`;
+  const sectionClass = `mx-5 max-w-[calc(100%-2.5rem)] scroll-mt-24 border-t py-12 sm:mx-6 sm:max-w-[calc(100%-3rem)] sm:py-20 md:mx-auto md:max-w-6xl md:scroll-mt-20 md:px-6 md:py-24 ${theme.border}`;
+
+  const navLinks = [
+    { href: "#sobre", label: t.nav.about },
+    { href: "#formacao", label: t.nav.education },
+    { href: "#experiencia", label: t.nav.experience },
+    { href: "#projetos", label: t.nav.projects },
+    { href: "#conhecimentos", label: t.nav.knowledge },
+    { href: "#contacto", label: t.nav.contact },
+  ];
 
   return (
     <main
@@ -422,15 +439,20 @@ export default function Home() {
 
       {/* HEADER */}
       <header
+        ref={mobileMenuRef}
         className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl ${theme.header}`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-6 sm:py-4">
-          <a href="#inicio" className="text-lg font-bold tracking-tight sm:text-xl">
+          <a
+            href="#inicio"
+            onClick={() => setMobileMenuOpen(false)}
+            className="text-lg font-bold tracking-tight sm:text-xl"
+          >
             D<span className="text-[#9A6B4A]">V</span>.
           </a>
 
           <div className="flex items-center gap-2">
-            {/* MENU EXPANSÍVEL AO LADO DE PT */}
+            {/* MENU EXPANSÍVEL DESKTOP */}
             <div className="group relative hidden items-center md:flex">
               <div
                 className={`flex h-10 items-center overflow-hidden rounded-full border transition-all duration-300 ${theme.secondaryButton}`}
@@ -459,24 +481,15 @@ export default function Home() {
                 <nav
                   className={`flex max-w-0 items-center gap-6 overflow-hidden whitespace-nowrap text-sm opacity-0 transition-all duration-500 ease-out group-hover:max-w-[650px] group-hover:px-5 group-hover:opacity-100 ${theme.muted}`}
                 >
-                  <a href="#sobre" className="transition hover:text-[#B47C55]">
-                    {t.nav.about}
-                  </a>
-                  <a href="#formacao" className="transition hover:text-[#B47C55]">
-                    {t.nav.education}
-                  </a>
-                  <a href="#experiencia" className="transition hover:text-[#B47C55]">
-                    {t.nav.experience}
-                  </a>
-                  <a href="#projetos" className="transition hover:text-[#B47C55]">
-                    {t.nav.projects}
-                  </a>
-                  <a href="#conhecimentos" className="transition hover:text-[#B47C55]">
-                    {t.nav.knowledge}
-                  </a>
-                  <a href="#contacto" className="transition hover:text-[#B47C55]">
-                    {t.nav.contact}
-                  </a>
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="transition hover:text-[#B47C55]"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
                 </nav>
               </div>
             </div>
@@ -484,7 +497,10 @@ export default function Home() {
             {/* IDIOMA */}
             <div ref={languageMenuRef} className="relative">
               <button
-                onClick={() => setLanguageOpen(!languageOpen)}
+                onClick={() => {
+                  setLanguageOpen(!languageOpen);
+                  setMobileMenuOpen(false);
+                }}
                 className={`flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-medium transition sm:h-10 sm:px-4 sm:text-sm ${theme.secondaryButton}`}
               >
                 {language.toUpperCase()}
@@ -541,26 +557,60 @@ export default function Home() {
                 </svg>
               )}
             </button>
+
+            {/* BOTÃO MENU MOBILE (OPÇÃO 1) */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(!mobileMenuOpen);
+                setLanguageOpen(false);
+              }}
+              aria-label={t.nav.menu}
+              aria-expanded={mobileMenuOpen}
+              className={`flex h-9 w-9 items-center justify-center rounded-full border transition md:hidden ${theme.secondaryButton}`}
+            >
+              {mobileMenuOpen ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
 
-        {/* MENU MOBILE */}
-        <nav className={`flex overflow-x-auto border-t px-5 md:hidden ${theme.border} ${theme.muted} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
-          <div className="flex min-w-max items-center gap-6 py-2.5 text-[11px] font-medium">
-            <a href="#sobre" className="whitespace-nowrap hover:text-[#B47C55]">{t.nav.about}</a>
-            <a href="#formacao" className="whitespace-nowrap hover:text-[#B47C55]">{t.nav.education}</a>
-            <a href="#experiencia" className="whitespace-nowrap hover:text-[#B47C55]">{t.nav.experience}</a>
-            <a href="#projetos" className="whitespace-nowrap hover:text-[#B47C55]">{t.nav.projects}</a>
-            <a href="#conhecimentos" className="whitespace-nowrap hover:text-[#B47C55]">{t.nav.knowledge}</a>
-            <a href="#contacto" className="whitespace-nowrap hover:text-[#B47C55]">{t.nav.contact}</a>
-          </div>
-        </nav>
+        {/* DROPDOWN MENU MOBILE */}
+        {mobileMenuOpen && (
+          <nav
+            className={`border-t px-5 py-4 md:hidden ${theme.border} ${theme.dropdown}`}
+          >
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition ${theme.dropdownHover} hover:text-[#B47C55]`}
+                >
+                  <span>{link.label}</span>
+                  <span className="text-xs text-[#9A6B4A]">→</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* HERO */}
       <section
         id="inicio"
-        className="relative z-10 mx-auto grid max-w-6xl grid-cols-[1.4fr_0.75fr] items-center gap-4 px-5 pb-12 pt-32 sm:grid-cols-[1.35fr_0.65fr] sm:gap-8 sm:px-6 sm:pb-20 sm:pt-36 md:min-h-[100svh] md:grid-cols-[1.25fr_0.75fr] md:gap-14 md:pb-24 md:pt-32"
+        className="relative z-10 mx-auto grid max-w-6xl grid-cols-[1.4fr_0.75fr] items-center gap-4 px-5 pb-12 pt-28 sm:grid-cols-[1.35fr_0.65fr] sm:gap-8 sm:px-6 sm:pb-20 sm:pt-32 md:min-h-[100svh] md:grid-cols-[1.25fr_0.75fr] md:gap-14 md:pb-24 md:pt-32"
       >
         <Reveal className="min-w-0">
           <div className="mb-3 flex items-center gap-2 sm:mb-6 sm:gap-3">
@@ -581,11 +631,11 @@ export default function Home() {
             {t.hero.description}
           </p>
 
-          <div className="mt-5 flex flex-wrap gap-2 sm:mt-8 sm:gap-3 md:mt-10 md:gap-4">
+          <div className="mt-5 flex flex-wrap gap-1.5 sm:mt-8 sm:gap-3 md:mt-10 md:gap-4">
             <a
               href="/Diogo_Veiga_CV.pdf"
               download
-              className="rounded-full bg-[#9A6B4A] px-3.5 py-2 text-[11px] font-medium text-white transition hover:scale-105 hover:bg-[#B47C55] sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base"
+              className="rounded-full bg-[#9A6B4A] px-2.5 py-1.5 text-[10px] font-medium text-white transition hover:scale-105 hover:bg-[#B47C55] sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base"
             >
               {t.hero.download}
             </a>
@@ -593,7 +643,7 @@ export default function Home() {
               href="https://github.com/diogoveiga81699"
               target="_blank"
               rel="noreferrer"
-              className={`rounded-full border px-3.5 py-2 text-[11px] font-medium transition hover:scale-105 sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base ${theme.secondaryButton}`}
+              className={`rounded-full border px-2.5 py-1.5 text-[10px] font-medium transition hover:scale-105 sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base ${theme.secondaryButton}`}
             >
               {t.hero.github}
             </a>
@@ -601,7 +651,7 @@ export default function Home() {
               href="https://www.linkedin.com/in/diogoveiga-dev"
               target="_blank"
               rel="noreferrer"
-              className={`rounded-full border px-3.5 py-2 text-[11px] font-medium transition hover:scale-105 sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base ${theme.secondaryButton}`}
+              className={`rounded-full border px-2.5 py-1.5 text-[10px] font-medium transition hover:scale-105 sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base ${theme.secondaryButton}`}
             >
               {t.hero.linkedin}
             </a>
