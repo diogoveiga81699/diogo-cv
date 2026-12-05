@@ -221,6 +221,7 @@ export default function Home() {
         linkedin: "LinkedIn",
         copy: "Copiar",
         copied: "Copiado ✓",
+        open: "Abrir ↗",
         locationValue: "Vila Real, Portugal",
       },
       themeTitle: "Alterar tema",
@@ -370,6 +371,7 @@ export default function Home() {
         linkedin: "LinkedIn",
         copy: "Copy",
         copied: "Copied ✓",
+        open: "Open ↗",
         locationValue: "Vila Real, Portugal",
       },
       themeTitle: "Change theme",
@@ -596,7 +598,7 @@ export default function Home() {
               {t.hero.github}
             </a>
             <a
-              href="https://www.linkedin.com/in/diogo-veiga-21a662311"
+              href="https://www.linkedin.com/in/diogoveiga-dev"
               target="_blank"
               rel="noreferrer"
               className={`rounded-full border px-3.5 py-2 text-[11px] font-medium transition hover:scale-105 sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base ${theme.secondaryButton}`}
@@ -852,54 +854,56 @@ export default function Home() {
               </SpotlightCard>
 
               {/* GITHUB */}
-              <SpotlightCard className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}>
-                      {t.contact.github}
-                    </p>
-                    <a
-                      href="https://github.com/diogoveiga81699"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 block truncate text-sm font-medium hover:text-[#B47C55] sm:text-base"
+              <a
+                href="https://github.com/diogoveiga81699"
+                target="_blank"
+                rel="noreferrer"
+                className="group block"
+              >
+                <SpotlightCard className={`h-full rounded-2xl border p-4 transition-colors group-hover:border-[#9A6B4A] sm:p-5 ${theme.card}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}>
+                        {t.contact.github}
+                      </p>
+                      <p className="mt-2 truncate text-sm font-medium transition-colors group-hover:text-[#B47C55] sm:text-base">
+                        @diogoveiga81699
+                      </p>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
                     >
-                      @diogoveiga81699
-                    </a>
+                      {t.contact.open}
+                    </span>
                   </div>
-                  <button
-                    onClick={() => copyText("github", "https://github.com/diogoveiga81699")}
-                    className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
-                  >
-                    {copied === "github" ? t.contact.copied : t.contact.copy}
-                  </button>
-                </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </a>
 
               {/* LINKEDIN */}
-              <SpotlightCard className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}>
-                      {t.contact.linkedin}
-                    </p>
-                    <a
-                      href="https://www.linkedin.com/in/diogo-veiga-21a662311"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 block truncate text-sm font-medium hover:text-[#B47C55] sm:text-base"
+              <a
+                href="https://www.linkedin.com/in/diogoveiga-dev"
+                target="_blank"
+                rel="noreferrer"
+                className="group block"
+              >
+                <SpotlightCard className={`h-full rounded-2xl border p-4 transition-colors group-hover:border-[#9A6B4A] sm:p-5 ${theme.card}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}>
+                        {t.contact.linkedin}
+                      </p>
+                      <p className="mt-2 truncate text-sm font-medium transition-colors group-hover:text-[#B47C55] sm:text-base">
+                        Diogo Veiga
+                      </p>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
                     >
-                      Diogo Veiga
-                    </a>
+                      {t.contact.open}
+                    </span>
                   </div>
-                  <button
-                    onClick={() => copyText("linkedin", "https://www.linkedin.com/in/diogo-veiga-21a662311")}
-                    className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
-                  >
-                    {copied === "linkedin" ? t.contact.copied : t.contact.copy}
-                  </button>
-                </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </a>
 
               {/* LOCALIZAÇÃO */}
               <SpotlightCard className={`rounded-2xl border p-4 sm:col-span-2 sm:p-5 ${theme.card}`}>
