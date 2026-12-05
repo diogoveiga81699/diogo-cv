@@ -100,6 +100,7 @@ export default function Home() {
   const translations = {
     pt: {
       nav: {
+        menu: "Menu",
         about: "Sobre",
         education: "Formação",
         experience: "Experiência",
@@ -325,6 +326,7 @@ export default function Home() {
 
     en: {
       nav: {
+        menu: "Menu",
         about: "About",
         education: "Education",
         experience: "Experience",
@@ -363,11 +365,9 @@ export default function Home() {
 
         title: "Academic background",
 
-        computerEngineering:
-          "Bachelor's Degree in Computer Engineering",
+        computerEngineering: "Bachelor's Degree in Computer Engineering",
 
-        university:
-          "University of Trás-os-Montes and Alto Douro",
+        university: "University of Trás-os-Montes and Alto Douro",
 
         universityDate: "2023 — Current",
 
@@ -604,8 +604,7 @@ export default function Home() {
   const circleCircumference = 2 * Math.PI * circleRadius;
 
   const circleOffset =
-    circleCircumference -
-    (scrollProgress / 100) * circleCircumference;
+    circleCircumference - (scrollProgress / 100) * circleCircumference;
 
   const sectionClass = `
     mx-5 max-w-[calc(100%-2.5rem)]
@@ -647,61 +646,86 @@ export default function Home() {
             D<span className="text-[#9A6B4A]">V</span>.
           </a>
 
-          {/* MENU DESKTOP */}
+          {/* MENU DESKTOP EXPANSÍVEL */}
 
-          <nav
-            className={`hidden items-center gap-7 text-sm md:flex ${theme.muted}`}
-          >
-            <a
-              href="#sobre"
-              className="transition hover:text-[#B47C55]"
+          <div className="group relative hidden items-center md:flex">
+            <div
+              className={`flex items-center overflow-hidden rounded-full border transition-all duration-300 ${theme.secondaryButton}`}
             >
-              {t.nav.about}
-            </a>
+              <button
+                type="button"
+                className="flex h-10 shrink-0 items-center gap-2 px-4 text-sm font-medium"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+                <span>{t.nav.menu}</span>
+              </button>
 
-            <a
-              href="#formacao"
-              className="transition hover:text-[#B47C55]"
-            >
-              {t.nav.education}
-            </a>
+              <nav
+                className={`flex max-w-0 items-center gap-6 overflow-hidden whitespace-nowrap text-sm opacity-0 transition-all duration-500 ease-out group-hover:max-w-[650px] group-hover:pl-2 group-hover:pr-5 group-hover:opacity-100 ${theme.muted}`}
+              >
+                <a
+                  href="#sobre"
+                  className="transition hover:text-[#B47C55]"
+                >
+                  {t.nav.about}
+                </a>
 
-            <a
-              href="#experiencia"
-              className="transition hover:text-[#B47C55]"
-            >
-              {t.nav.experience}
-            </a>
+                <a
+                  href="#formacao"
+                  className="transition hover:text-[#B47C55]"
+                >
+                  {t.nav.education}
+                </a>
 
-            <a
-              href="#projetos"
-              className="transition hover:text-[#B47C55]"
-            >
-              {t.nav.projects}
-            </a>
+                <a
+                  href="#experiencia"
+                  className="transition hover:text-[#B47C55]"
+                >
+                  {t.nav.experience}
+                </a>
 
-            <a
-              href="#conhecimentos"
-              className="transition hover:text-[#B47C55]"
-            >
-              {t.nav.knowledge}
-            </a>
+                <a
+                  href="#projetos"
+                  className="transition hover:text-[#B47C55]"
+                >
+                  {t.nav.projects}
+                </a>
 
-            <a
-              href="#contacto"
-              className="transition hover:text-[#B47C55]"
-            >
-              {t.nav.contact}
-            </a>
-          </nav>
+                <a
+                  href="#conhecimentos"
+                  className="transition hover:text-[#B47C55]"
+                >
+                  {t.nav.knowledge}
+                </a>
+
+                <a
+                  href="#contacto"
+                  className="transition hover:text-[#B47C55]"
+                >
+                  {t.nav.contact}
+                </a>
+              </nav>
+            </div>
+          </div>
 
           <div className="flex items-center gap-2">
             {/* LANGUAGE */}
 
-            <div
-              ref={languageMenuRef}
-              className="relative"
-            >
+            <div ref={languageMenuRef} className="relative">
               <button
                 onClick={() => setLanguageOpen(!languageOpen)}
                 className={`flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-medium transition sm:h-10 sm:px-4 sm:text-sm ${theme.secondaryButton}`}
@@ -880,23 +904,20 @@ export default function Home() {
         {/* TEXTO */}
 
         <div className="min-w-0">
-          {/* AQUI ESTÁ A CORREÇÃO MOBILE */}
-         <div className="mb-3 flex items-center gap-2 sm:mb-6 sm:gap-3">
-  <span className="h-px w-5 shrink-0 bg-[#9A6B4A] sm:w-10" />
+          <div className="mb-3 flex items-center gap-2 sm:mb-6 sm:gap-3">
+            <span className="h-px w-5 shrink-0 bg-[#9A6B4A] sm:w-10" />
 
-  <p className="whitespace-nowrap text-[7px] uppercase leading-4 tracking-[0.12em] text-[#B47C55] sm:text-xs sm:tracking-[0.25em] md:text-sm md:tracking-[0.32em]">
-    {t.hero.eyebrow}
-  </p>
-</div>
+            <p className="whitespace-nowrap text-[7px] uppercase leading-4 tracking-[0.12em] text-[#B47C55] sm:text-xs sm:tracking-[0.25em] md:text-sm md:tracking-[0.32em]">
+              {t.hero.eyebrow}
+            </p>
+          </div>
 
           <h1 className="text-[2.5rem] font-bold leading-[0.88] tracking-[-0.055em] sm:text-6xl md:text-8xl">
             Diogo
 
             <span
               className={`block ${
-                darkMode
-                  ? "text-zinc-500"
-                  : "text-zinc-400"
+                darkMode ? "text-zinc-500" : "text-zinc-400"
               }`}
             >
               Veiga.
@@ -975,10 +996,7 @@ export default function Home() {
 
       {/* SOBRE */}
 
-      <section
-        id="sobre"
-        className={sectionClass}
-      >
+      <section id="sobre" className={sectionClass}>
         <p className="text-[11px] uppercase tracking-[0.28em] text-[#B47C55] sm:text-sm">
           {t.about.label}
         </p>
@@ -1000,10 +1018,7 @@ export default function Home() {
 
       {/* FORMAÇÃO */}
 
-      <section
-        id="formacao"
-        className={sectionClass}
-      >
+      <section id="formacao" className={sectionClass}>
         <p className="text-[11px] uppercase tracking-[0.28em] text-[#B47C55] sm:text-sm">
           {t.education.label}
         </p>
@@ -1013,9 +1028,7 @@ export default function Home() {
         </h2>
 
         <div className="mt-6 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2">
-          <article
-            className={`rounded-3xl border p-5 sm:p-7 ${theme.card}`}
-          >
+          <article className={`rounded-3xl border p-5 sm:p-7 ${theme.card}`}>
             <p className={`text-xs sm:text-sm ${theme.subtle}`}>
               {t.education.universityDate}
             </p>
@@ -1024,16 +1037,12 @@ export default function Home() {
               {t.education.computerEngineering}
             </h3>
 
-            <p
-              className={`mt-2 text-sm sm:text-base ${theme.muted}`}
-            >
+            <p className={`mt-2 text-sm sm:text-base ${theme.muted}`}>
               {t.education.university}
             </p>
           </article>
 
-          <article
-            className={`rounded-3xl border p-5 sm:p-7 ${theme.card}`}
-          >
+          <article className={`rounded-3xl border p-5 sm:p-7 ${theme.card}`}>
             <p className={`text-xs sm:text-sm ${theme.subtle}`}>
               {t.education.secondaryDate}
             </p>
@@ -1042,9 +1051,7 @@ export default function Home() {
               {t.education.secondaryCourse}
             </h3>
 
-            <p
-              className={`mt-2 text-sm sm:text-base ${theme.muted}`}
-            >
+            <p className={`mt-2 text-sm sm:text-base ${theme.muted}`}>
               {t.education.secondarySchool}
             </p>
           </article>
@@ -1053,10 +1060,7 @@ export default function Home() {
 
       {/* EXPERIÊNCIA */}
 
-      <section
-        id="experiencia"
-        className={sectionClass}
-      >
+      <section id="experiencia" className={sectionClass}>
         <p className="text-[11px] uppercase tracking-[0.28em] text-[#B47C55] sm:text-sm">
           {t.experience.label}
         </p>
@@ -1076,9 +1080,7 @@ export default function Home() {
                   {experience.role}
                 </h3>
 
-                <p
-                  className={`mt-1 text-sm sm:text-base ${theme.muted}`}
-                >
+                <p className={`mt-1 text-sm sm:text-base ${theme.muted}`}>
                   {experience.company}
                 </p>
               </div>
@@ -1093,10 +1095,7 @@ export default function Home() {
 
       {/* PROJETOS */}
 
-      <section
-        id="projetos"
-        className={sectionClass}
-      >
+      <section id="projetos" className={sectionClass}>
         <p className="text-[11px] uppercase tracking-[0.28em] text-[#B47C55] sm:text-sm">
           {t.projects.label}
         </p>
@@ -1153,10 +1152,7 @@ export default function Home() {
 
       {/* CONHECIMENTOS */}
 
-      <section
-        id="conhecimentos"
-        className={sectionClass}
-      >
+      <section id="conhecimentos" className={sectionClass}>
         <p className="text-[11px] uppercase tracking-[0.28em] text-[#B47C55] sm:text-sm">
           {t.knowledge.label}
         </p>
@@ -1209,9 +1205,7 @@ export default function Home() {
                   {item.language}
                 </p>
 
-                <p
-                  className={`text-sm sm:text-base ${theme.muted}`}
-                >
+                <p className={`text-sm sm:text-base ${theme.muted}`}>
                   {item.level}
                 </p>
               </div>
@@ -1222,10 +1216,7 @@ export default function Home() {
 
       {/* CONTACTO */}
 
-      <section
-        id="contacto"
-        className={sectionClass}
-      >
+      <section id="contacto" className={sectionClass}>
         <div
           className={`rounded-[1.5rem] border p-5 sm:rounded-[2rem] sm:p-12 ${theme.card}`}
         >
@@ -1246,9 +1237,7 @@ export default function Home() {
           <div className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-5">
             {/* EMAIL */}
 
-            <div
-              className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}
-            >
+            <div className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p
@@ -1267,25 +1256,18 @@ export default function Home() {
 
                 <button
                   onClick={() =>
-                    copyText(
-                      "email",
-                      "diogocoto77@gmail.com"
-                    )
+                    copyText("email", "diogocoto77@gmail.com")
                   }
                   className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
                 >
-                  {copied === "email"
-                    ? t.contact.copied
-                    : t.contact.copy}
+                  {copied === "email" ? t.contact.copied : t.contact.copy}
                 </button>
               </div>
             </div>
 
             {/* TELEFONE */}
 
-            <div
-              className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}
-            >
+            <div className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p
@@ -1303,26 +1285,17 @@ export default function Home() {
                 </div>
 
                 <button
-                  onClick={() =>
-                    copyText(
-                      "telefone",
-                      "+351969621904"
-                    )
-                  }
+                  onClick={() => copyText("telefone", "+351969621904")}
                   className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
                 >
-                  {copied === "telefone"
-                    ? t.contact.copied
-                    : t.contact.copy}
+                  {copied === "telefone" ? t.contact.copied : t.contact.copy}
                 </button>
               </div>
             </div>
 
             {/* LOCALIZAÇÃO */}
 
-            <div
-              className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}
-            >
+            <div className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
               <p
                 className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}
               >
@@ -1336,9 +1309,7 @@ export default function Home() {
 
             {/* GITHUB */}
 
-            <div
-              className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}
-            >
+            <div className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p
@@ -1366,9 +1337,7 @@ export default function Home() {
                   }
                   className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
                 >
-                  {copied === "github"
-                    ? t.contact.copied
-                    : t.contact.copy}
+                  {copied === "github" ? t.contact.copied : t.contact.copy}
                 </button>
               </div>
             </div>
