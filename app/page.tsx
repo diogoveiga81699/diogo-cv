@@ -93,6 +93,7 @@ export default function Home() {
           "Estudante de Engenharia Informática na UTAD, interessado em tecnologia, desenvolvimento de software e novas oportunidades para aprender, criar e evoluir.",
         download: "Download CV",
         github: "GitHub",
+        linkedin: "LinkedIn",
       },
       about: {
         label: "Sobre mim",
@@ -217,6 +218,7 @@ export default function Home() {
         phone: "Telefone",
         location: "Localização",
         github: "GitHub",
+        linkedin: "LinkedIn",
         copy: "Copiar",
         copied: "Copiado ✓",
         locationValue: "Vila Real, Portugal",
@@ -240,6 +242,7 @@ export default function Home() {
           "Computer Engineering student at UTAD, interested in technology, software development and new opportunities to learn, build and grow.",
         download: "Download CV",
         github: "GitHub",
+        linkedin: "LinkedIn",
       },
       about: {
         label: "About me",
@@ -364,6 +367,7 @@ export default function Home() {
         phone: "Phone",
         location: "Location",
         github: "GitHub",
+        linkedin: "LinkedIn",
         copy: "Copy",
         copied: "Copied ✓",
         locationValue: "Vila Real, Portugal",
@@ -591,6 +595,14 @@ export default function Home() {
             >
               {t.hero.github}
             </a>
+            <a
+              href="https://www.linkedin.com/in/diogo-veiga-21a662311"
+              target="_blank"
+              rel="noreferrer"
+              className={`rounded-full border px-3.5 py-2 text-[11px] font-medium transition hover:scale-105 sm:px-5 sm:py-2.5 sm:text-sm md:px-7 md:py-3 md:text-base ${theme.secondaryButton}`}
+            >
+              {t.hero.linkedin}
+            </a>
           </div>
         </Reveal>
 
@@ -688,7 +700,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROJETOS COM SCROLL HORIZONTAL */}
+      {/* PROJETOS */}
       <HorizontalScrollSection
         borderClass={theme.border}
         header={
@@ -799,6 +811,7 @@ export default function Home() {
             </p>
 
             <div className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-5">
+              {/* EMAIL */}
               <SpotlightCard className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -818,6 +831,7 @@ export default function Home() {
                 </div>
               </SpotlightCard>
 
+              {/* TELEFONE */}
               <SpotlightCard className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -837,13 +851,7 @@ export default function Home() {
                 </div>
               </SpotlightCard>
 
-              <SpotlightCard className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
-                <p className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}>
-                  {t.contact.location}
-                </p>
-                <p className="mt-2 text-sm font-medium sm:text-base">{t.contact.locationValue}</p>
-              </SpotlightCard>
-
+              {/* GITHUB */}
               <SpotlightCard className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -866,6 +874,39 @@ export default function Home() {
                     {copied === "github" ? t.contact.copied : t.contact.copy}
                   </button>
                 </div>
+              </SpotlightCard>
+
+              {/* LINKEDIN */}
+              <SpotlightCard className={`rounded-2xl border p-4 sm:p-5 ${theme.card}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}>
+                      {t.contact.linkedin}
+                    </p>
+                    <a
+                      href="https://www.linkedin.com/in/diogo-veiga-21a662311"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 block truncate text-sm font-medium hover:text-[#B47C55] sm:text-base"
+                    >
+                      Diogo Veiga
+                    </a>
+                  </div>
+                  <button
+                    onClick={() => copyText("linkedin", "https://www.linkedin.com/in/diogo-veiga-21a662311")}
+                    className={`shrink-0 rounded-lg border px-3 py-2 text-xs transition ${theme.secondaryButton}`}
+                  >
+                    {copied === "linkedin" ? t.contact.copied : t.contact.copy}
+                  </button>
+                </div>
+              </SpotlightCard>
+
+              {/* LOCALIZAÇÃO */}
+              <SpotlightCard className={`rounded-2xl border p-4 sm:col-span-2 sm:p-5 ${theme.card}`}>
+                <p className={`text-[10px] uppercase tracking-[0.2em] sm:text-xs ${theme.subtle}`}>
+                  {t.contact.location}
+                </p>
+                <p className="mt-2 text-sm font-medium sm:text-base">{t.contact.locationValue}</p>
               </SpotlightCard>
             </div>
           </div>
