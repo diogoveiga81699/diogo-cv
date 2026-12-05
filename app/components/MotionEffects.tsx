@@ -84,7 +84,7 @@ export function SpotlightCard({
   );
 }
 
-/* 3. SECÇÃO QUE DESLIZA PARA O LADO AO FAZER SCROLL PARA BAIXO */
+/* 3. SECÇÃO DE PROJETOS: UM CARTÃO DE CADA VEZ AO FAZER SCROLL */
 export function HorizontalScrollSection({
   header,
   items,
@@ -95,14 +95,12 @@ export function HorizontalScrollSection({
   borderClass: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [translateX, setTranslateX] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const container = containerRef.current;
-      const track = trackRef.current;
-      if (!container || !track) return;
+      if (!container) return;
 
       const rect = container.getBoundingClientRect();
       const scrollableDistance = rect.height - window.innerHeight;
@@ -110,9 +108,12 @@ export function HorizontalScrollSection({
 
       const scrolled = -rect.top;
       const progress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
-      const maxTranslate = Math.max(0, track.scrollWidth - track.clientWidth);
+      const index = Math.min(
+        items.length - 1,
+        Math.floor(progress * items.length)
+      );
 
-      setTranslateX(progress * maxTranslate);
+      setActiveIndex(index);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -137,22 +138,46 @@ export function HorizontalScrollSection({
         <div className="mt-6 grid gap-4">{items}</div>
       </div>
 
-      {/* Versão Desktop: prende no ecrã e desliza para o lado ao dar scroll */}
-      <div className="hidden h-[230vh] md:block">
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+      {/* Versão Desktop: mostra 1 projeto de cada vez com transição lateral */}
+      <div className="hidden h-[260vh] md:block">
+        <div className="sticky top-0 flex h-screen flex-col justify-center">
           {header}
-          <div className="mt-10 overflow-hidden py-2">
-            <div
-              ref={trackRef}
-              style={{ transform: `translate3d(-${translateX}px, 0, 0)` }}
-              className="flex gap-6 will-change-transform"
-            >
-              {items.map((item, idx) => (
-                <div key={idx} className="w-[440px] shrink-0">
-                  {item}
+
+          {/* Área do cartão único centrado */}
+          <div className="relative mt-10 min-h-[340px] w-full">
+            {items.map((item, idx) => {
+              const isCurrent = idx === activeIndex;
+              const isPast = idx < activeIndex;
+
+              return (
+                <div
+                  key={idx}
+                  className={`transition-all duration-500 ease-out ${
+                    isCurrent
+                      ? "relative translate-x-0 scale-100 opacity-100"
+                      : isPast
+                      ? "pointer-events-none absolute inset-0 -translate-x-12 scale-95 opacity-0"
+                      : "pointer-events-none absolute inset-0 translate-x-12 scale-95 opacity-0"
+                  }`}
+                >
+                  <div className="mx-auto max-w-2xl">{item}</div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
+          </div>
+
+          {/* Indicadores de progresso (01, 02, 03) */}
+          <div className="mt-8 flex items-center justify-center gap-3">
+            {items.map((_, idx) => (
+              <div
+                key={idx}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === activeIndex
+                    ? "w-10 bg-[#9A6B4A]"
+                    : "w-3 bg-zinc-600/40"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>
